@@ -1,0 +1,122 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 5: Jewel & Luxury",
+  "mood": "Dubai luxury business, exclusive, high-end, trustworthy, elegant, cinematic.",
+  "colors": {
+    "background": {
+      "main": "#050505",
+      "surface": "#0C0C0C",
+      "surface_elevated": "#141414",
+      "glass": "bg-white/5 backdrop-blur-xl"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "gold_accent": "#E5C158"
+    },
+    "brand": {
+      "gold_light": "#FBE698",
+      "gold_main": "#E5C158",
+      "gold_dark": "#B8860B",
+      "accent": "#404040"
+    },
+    "semantic": {
+      "available": "#141414",
+      "selected": "#E5C158",
+      "reserved": "#262626",
+      "sold": "#000000",
+      "error": "#EF4444"
+    },
+    "prohibited": [
+      "#00FF00",
+      "any shade of green",
+      "pure #000000 for large blocks without texture",
+      "default tailwind blue"
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Playfair Display, serif",
+      "body": "Outfit, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "body": "text-base leading-relaxed text-zinc-300",
+      "small": "text-sm text-zinc-400 tracking-wide",
+      "overline": "text-xs uppercase tracking-[0.2em] font-semibold text-[#E5C158]"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing, Cinematic padding. Tension and negative space.",
+    "section_padding": "py-24 md:py-32",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_modes": {
+      "marketing": "grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12",
+      "ticket_selector": "grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 gap-2 sm:gap-3",
+      "admin_dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    },
+    "border_radius": "rounded-sm"
+  },
+  "surface_strategies": {
+    "header": "Crystal Glass: bg-black/60 backdrop-blur-xl border-b border-white/10. Sticky top with z-50.",
+    "hero_overlay": "bg-gradient-to-b from-black/40 via-black/60 to-[#050505] - ensures text readability over luxury background images.",
+    "ticket_cards": {
+      "available": "bg-white/5 border border-white/10 hover:border-[#E5C158]/50 hover:bg-white/10 transition-all duration-300",
+      "selected": "bg-gradient-to-br from-[#E5C158] to-[#B8860B] border-transparent text-black font-bold shadow-[0_0_20px_rgba(229,193,88,0.3)] scale-105 transition-transform z-10",
+      "reserved": "bg-[#1A1A1A] border border-[#333] text-white/30 cursor-not-allowed",
+      "sold": "bg-black border border-white/5 text-white/20 line-through cursor-not-allowed relative overflow-hidden"
+    },
+    "admin_cards": "bg-[#0C0C0C] border border-white/10 shadow-sm"
+  },
+  "components": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "installation": "yarn add @phosphor-icons/react"
+    },
+    "animations": {
+      "library": "framer-motion",
+      "usage": "Smooth fade-up for section entrances. Scale effect for ticket selection. Parallax for hero backgrounds."
+    },
+    "shadcn_customization": {
+      "ring_color": "focus:ring-[#E5C158]",
+      "radius": "0.125rem",
+      "primary_button": "bg-[#E5C158] text-black hover:bg-[#FBE698] transition-colors border border-transparent font-medium",
+      "secondary_button": "bg-transparent text-white border border-white/20 hover:border-white hover:bg-white/5",
+      "inputs": "bg-white/5 border-white/10 text-white focus-visible:ring-[#E5C158] focus-visible:border-transparent placeholder:text-zinc-500"
+    }
+  },
+  "pages_and_features": {
+    "landing": "Hero section with luxury car/background, high contrast. Trust blocks using gold duotone icons. Real-time counter of available tickets.",
+    "number_selector": "The core UI. Needs sticky 'Selection Summary' bar at bottom (mobile) or right side (desktop) showing selected numbers, total price, and CTA to checkout.",
+    "checkout": "Participant form built with Shadcn Forms -> flows into Stripe Checkout. Minimalist and secure-looking UI.",
+    "ticket_verifier": "Simple, focused input field for WhatsApp or Ticket Number. Uses a glowing gold button for search.",
+    "admin_panel": "Dense, high-utility layout. Sidebar navigation. Tables for CRUD operations. Recharts for revenue/ticket sales analytics with gold line/bar charts."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "hero_background",
+        "url": "https://images.pexels.com/photos/15693274/pexels-photo-15693274.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Dubai Burj Khalifa skyline at night - use for hero section background with dark overlay."
+      },
+      {
+        "category": "luxury_prize_car",
+        "url": "https://images.pexels.com/photos/31298995/pexels-photo-31298995.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Elegant black sports car side view - use for active raffle showcase."
+      },
+      {
+        "category": "trust_section_background",
+        "url": "https://images.unsplash.com/photo-1768069794830-42f3ccef9344?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwzfHxkdWJhaSUyMHNreWxpbmUlMjBuaWdodCUyMGx1eHVyeXxlbnwwfHx8fDE3NzY5OTE0MDF8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Dubai skyline dusk with warm tones - use for secondary background elements like FAQ or Footer."
+      }
+    ],
+    "notes": "Never use placeholder images. If specific raffle images are missing, use the luxury car/cityscapes provided."
+  },
+  "testing": {
+    "attributes": "All interactive elements must use data-testid attributes (e.g., data-testid='ticket-number-42', data-testid='checkout-button', data-testid='verify-whatsapp-input')."
+  },
+  "instructions_to_main_agent": "Ensure global background is #050505. Do not use generic green colors anywhere. Apply Playfair Display to H1/H2, Outfit for everything else. Ensure the ticket grid is responsive, mobile-first, and highly optimized for performance (avoid re-rendering 10k tickets unnecessarily by using virtualization or pagination if tickets > 1000). Integrate Shadcn perfectly and override its default zinc/blue themes with our Black/Gold palette. Maintain translation consistency entirely in Spanish."
+}
