@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { adminGetRaffles, adminExportExcel } from "@/lib/api";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FileXls, Download } from "@phosphor-icons/react";
 
 export default function ReportsAdmin() {
   const [raffles, setRaffles] = useState([]);
-  const [selectedRaffle, setSelectedRaffle] = useState("");
+  const [selectedRaffle, setSelectedRaffle] = useState("all");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => { adminGetRaffles().then((r) => setRaffles(r.data)).catch((err) => console.error("Raffles error:", err)); }, []);
@@ -13,7 +14,8 @@ export default function ReportsAdmin() {
   const handleExport = async () => {
     setLoading(true);
     try {
-      const res = await adminExportExcel(selectedRaffle);
+      const raffleId = selectedRaffle === "all" ? "" : selectedRaffle;
+      const res = await adminExportExcel(raffleId);
       const url = window.URL.createObjectURL(new Blob([res.data]));
       const link = document.createElement("a");
       link.href = url;
@@ -21,8 +23,12 @@ export default function ReportsAdmin() {
       document.body.appendChild(link);
       link.click();
       link.remove();
-    } catch { alert("Error al exportar"); }
-    finally { setLoading(false); }
+    } catch (err) {
+      console.error("Export error:", err);
+      alert("Error al exportar");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -33,12 +39,17 @@ export default function ReportsAdmin() {
         <h2 className="font-['Playfair_Display'] text-lg text-white mb-2">Exportar a Excel</h2>
         <p className="text-zinc-400 text-sm mb-6">Descarga un reporte con todas las órdenes pagadas, incluyendo nombre, boletos, montos y fechas.</p>
         <div className="space-y-4">
-          <select value={selectedRaffle} onChange={(e) => setSelectedRaffle(e.target.value)}
-            className="w-full h-10 px-3 bg-white/5 border border-white/10 text-white text-sm"
-          >
-            <option value="">Todos los sorteos</option>
-            {raffles.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
-          </select>
+          <Select value={selectedRaffle} onValueChange={setSelectedRaffle}>
+            <SelectTrigger className="w-full bg-white/5 border-white/10 text-white focus:ring-[#E5C158]" data-testid="reports-raffle-select">
+              <SelectValue placeholder="Todos los sorteos" />
+            </SelectTrigger>
+            <SelectContent className="bg-[#141414] border-white/10">
+              <SelectItem value="all" className="text-white focus:bg-white/10 focus:text-[#E5C158]">Todos los sorteos</SelectItem>
+              {raffles.map((r) => (
+                <SelectItem key={r.id} value={r.id} className="text-white focus:bg-white/10 focus:text-[#E5C158]">{r.title}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Button onClick={handleExport} disabled={loading} className="w-full bg-[#E5C158] text-black hover:bg-[#FBE698] font-semibold" data-testid="export-excel-btn">
             {loading ? "Exportando..." : <><Download size={18} className="mr-2" /> Descargar Excel</>}
           </Button>
